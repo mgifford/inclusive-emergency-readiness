@@ -41,13 +41,11 @@ Before making any changes, read these root-level files in order:
 ```bash
 # Install dependencies
 bundle install
-npm install
 
 # Serve locally (Jekyll)
 bundle exec jekyll serve
 
-# Run accessibility checks (if configured)
-npm test
+# Accessibility checks: see ACCESSIBILITY_TESTING.md
 ```
 
 ## Common Errors & Workarounds

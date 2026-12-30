@@ -78,7 +78,7 @@ It shows what emergency systems should do for **all disabilities**.
 - One idea per line
 - Bullets and numbers
 
-**Evidence:** See [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
+**Evidence:** See [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
 
 ### Pillar 4: Physical Resilience
 

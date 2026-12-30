@@ -313,7 +313,7 @@ You know you are improving.
 [RWA Framework]({{ '/framework/rwa-framework.html' | relative_url }})
 
 **Need help writing?**  
-[Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
+[Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
 
 **Want to learn more?**  
 [The Access Spectrum]({{ '/disabilities/' | relative_url }})

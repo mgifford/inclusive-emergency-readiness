@@ -86,7 +86,7 @@
         </p>
 
         <!-- Social sharing -->
-        <div class="social-share" aria-label="Share this page on social media">
+        <div class="social-share" role="group" aria-label="Share this page on social media">
           <p class="social-share-label"><strong>Share this resource:</strong></p>
           <ul class="social-share-list">
             <li>
@@ -298,16 +298,21 @@
     min-height: 44px;
   }
 
+  /* Specific enough to beat the link colours set for dark and high-contrast modes. */
+  .social-share .social-share-list a.social-share-btn {
+    color: white;
+  }
+
   .social-share-linkedin {
     background-color: #0A66C2;
   }
 
   .social-share-bluesky {
-    background-color: #0085FF;
+    background-color: #0062BD;
   }
 
   .social-share-mastodon {
-    background-color: #6364FF;
+    background-color: #563ACC;
   }
 
   .social-share-btn:hover,
