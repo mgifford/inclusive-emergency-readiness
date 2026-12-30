@@ -310,8 +310,9 @@ curl -s https://yourdomain.com/crisis.html | wc -c
 
 ### Accessibility Testing
 ```bash
-# Run accessibility checks
-npm run pa11y crisis.html
+# The "Site check" job in .github/workflows/accessibility-test.yml
+# checks the crisis page on every pull request that changes the site.
+# To run it yourself, see ACCESSIBILITY_TESTING.md.
 
 # Verify semantic structure
 # Check heading hierarchy

@@ -629,7 +629,7 @@ You can modify these prompts for your specific needs:
 ## Additional Resources
 
 ### Related Guides
-- [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
+- [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
 - [Crisis Mode Documentation]({{ '/CRISIS_MODE.html' | relative_url }})
 - [RWA Framework]({{ '/framework/rwa-framework.html' | relative_url }})
 - [Physical-Digital Intersection]({{ '/framework/physical-digital.html' | relative_url }})

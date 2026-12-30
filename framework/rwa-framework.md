@@ -129,7 +129,7 @@ For every "No," follow the linked resource to close the gap.
 
 5. **Are templates translated into community languages?**
    - [ ] Yes
-   - [ ] No → [Multi-Platform Toolkit]({{ '/toolkits/multi-platform.html' | relative_url }})
+   - [ ] No → [Multi-Platform Toolkit]({{ '/toolkits/multi-platform/' | relative_url }})
 
 6. **Is a low-bandwidth crisis mode available?**
    - [ ] Yes
@@ -141,7 +141,7 @@ For every "No," follow the linked resource to close the gap.
 
 8. **Do Easy Read versions exist for critical alerts?**
    - [ ] Yes
-   - [ ] No → [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
+   - [ ] No → [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
 
 9. **Are alternative formats (audio, video, ASL) pre-approved?**
    - [ ] Yes
@@ -153,11 +153,11 @@ For every "No," follow the linked resource to close the gap.
 
 10. **Can staff write at Grade 6 reading level?**
     - [ ] Yes
-    - [ ] No → [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
+    - [ ] No → [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
 
 11. **Do staff know Easy Read principles?**
     - [ ] Yes
-    - [ ] No → [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
+    - [ ] No → [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
 
 12. **Have staff completed accessibility training in the last year?**
     - [ ] Yes
@@ -284,7 +284,7 @@ Your goal is improvement, not perfection.
 **Resources:**
 - [Emergency Templates]({{ '/templates/' | relative_url }})
 - [Crisis Mode Guide]({{ '/CRISIS_MODE.html' | relative_url }})
-- [Multi-Platform Toolkit]({{ '/toolkits/multi-platform.html' | relative_url }})
+- [Multi-Platform Toolkit]({{ '/toolkits/multi-platform/' | relative_url }})
 
 ### If You Scored Low on "Able"
 
@@ -299,7 +299,7 @@ Your goal is improvement, not perfection.
 6. Make training annual requirement
 
 **Resources:**
-- [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
+- [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
 - [Resource Directory]({{ '/framework/resources.html' | relative_url }})
 - [Contributing Guide]({{ '/CONTRIBUTING.html' | relative_url }})
 

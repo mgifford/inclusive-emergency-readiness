@@ -354,7 +354,7 @@ They are the same thing.
 - [Smashing Magazine: Designing for Stress and Emergency](https://www.smashingmagazine.com/2025/11/designing-for-stress-emergency/){:target="_blank" rel="noopener noreferrer"} — the article that inspired this page
 - [Springer: Universal Access in Emergency Digital Interfaces (2025)](https://link.springer.com/article/10.1007/s10209-025-01242-2){:target="_blank" rel="noopener noreferrer"} — peer-reviewed research on usability under stress
 - [Thinking and Learning Needs in Emergencies]({{ '/disabilities/cognitive/' | relative_url }}) — how cognitive disabilities intersect with stress
-- [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }}) — step-by-step plain language guide
+- [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }}) — step-by-step plain language guide
 - [Framework Matrix: WCAG, WSG & Plain Language]({{ '/framework/matrix.html' | relative_url }}) — how standards work together
 - [Resource Directory]({{ '/framework/resources.html' | relative_url }}) — full list of standards and research
 

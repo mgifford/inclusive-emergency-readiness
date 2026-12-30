@@ -49,6 +49,16 @@ We include [TMAP](https://lighthouse-sf.org/tmap/)-compatible descriptions so bl
 **Multi-platform delivery**
 We avoid voice-only systems. Content distributes via SMS, Mastodon, and Bluesky so Deaf users are not left out.
 
+## How We Check
+
+Every pull request that changes the site is built and checked in light and dark mode.
+
+A new problem fails the check.
+
+Automated checks find only some barriers. People still need to test with assistive technology.
+
+See [Accessibility Testing](https://github.com/mgifford/inclusive-emergency-readiness/blob/main/ACCESSIBILITY_TESTING.md) for what is checked and what is not.
+
 ## Known Limitations
 
 Some linked third-party resources (such as legacy government PDFs) may not be fully accessible.

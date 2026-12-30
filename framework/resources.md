@@ -568,7 +568,7 @@ Use them to build emergency systems that work when everything else fails.
 - [CAN-ASC-6.4 Case Study]({{ '/framework/can-asc-case-study.html' | relative_url }}) - How this repository supports Emergency Measures standards
 - [Fork Guide for Municipalities]({{ '/framework/fork-guide.html' | relative_url }}) - Adapt this project for your area
 - [Understanding Workflows]({{ '/framework/workflows-guide.html' | relative_url }}) - Guide to automated checks
-- [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }}) - Step-by-step guide
+- [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }}) - Step-by-step guide
 - [Cognitive Disabilities in Emergencies]({{ '/disabilities/cognitive/' | relative_url }}) - Understand the impact
 
 ---

@@ -616,8 +616,8 @@ _______________
 - [Data-Driven Readiness]({{ '/framework/data-driven-readiness.html' | relative_url }}) - Medical equipment registries
 
 **Communication Tools:**
-- [Plain Language Toolkit]({{ '/toolkits/plain-language.html' | relative_url }})
-- [Multi-Platform Toolkit]({{ '/toolkits/multi-platform.html' | relative_url }})
+- [Plain Language Toolkit]({{ '/toolkits/plain-language/' | relative_url }})
+- [Multi-Platform Toolkit]({{ '/toolkits/multi-platform/' | relative_url }})
 - [Emergency Templates]({{ '/templates/' | relative_url }})
 
 ---
