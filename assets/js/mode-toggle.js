@@ -279,5 +279,28 @@
       adjustTextSize(-1);
     }
   });
-  
+
+  // Let keyboard users scroll tables and code samples that are too wide for the
+  // screen. Those that fit get no extra tab stop.
+  const headings = Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6'));
+  const updateScroller = (box) => {
+    if (box.scrollWidth > box.clientWidth + 1) {
+      const heading = headings.filter((h) =>
+        h.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+      box.tabIndex = 0;
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', (box.tagName === 'PRE' ? 'Scrollable code' : 'Scrollable table') + (heading ? ': ' + heading.textContent.trim() : ''));
+    } else if (box !== document.activeElement) {
+      ['tabindex', 'role', 'aria-label'].forEach((name) => box.removeAttribute(name));
+    }
+  };
+  document.querySelectorAll('main .table-scroll, main pre').forEach((box) => {
+    updateScroller(box);
+    if (!('ResizeObserver' in window)) return;
+    // Watch the content too: larger text can widen it while the box stays the same.
+    const observer = new ResizeObserver(() => updateScroller(box));
+    observer.observe(box);
+    if (box.firstElementChild) observer.observe(box.firstElementChild);
+  });
+
 })();

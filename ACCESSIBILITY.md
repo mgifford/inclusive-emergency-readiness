@@ -1,20 +1,20 @@
 ---
 layout: default
 title: "Accessibility Statement"
-summary: "This project meets WCAG 2.2 Level AA. All emergency guides use plain language and work offline. Report any accessibility barrier and we respond within 24 hours."
+summary: "This project aims to meet WCAG 2.2 Level AA. It does not claim to meet it yet. Report any accessibility barrier and we respond within 24 hours."
 reading_level: "Grade 6"
-last_updated: 2026-03-17
+last_updated: 2026-12-30
 ---
 
 # Accessibility Statement
 
-> **Summary:** This project meets WCAG 2.2 Level AA. All emergency guides use plain language and work offline. If you find an accessibility barrier, [open an issue](https://github.com/mgifford/inclusive-emergency-readiness/issues) with the label `accessibility-barrier`. We respond within 24 hours.
+> **Summary:** This project aims to meet WCAG 2.2 Level AA. We do not claim to meet it yet. See [Known Limitations](#known-limitations). If you find an accessibility barrier, [open an issue](https://github.com/mgifford/inclusive-emergency-readiness/issues) with the label `accessibility-barrier`. We respond within 24 hours.
 
 ## What This Means for You
 
 Emergency information must reach everyone — not just people on fast connections with perfect vision and no stress.
 
-This project ensures that:
+We work to make sure that:
 
 - People using screen readers can access all content
 - Pages load on slow or failing networks
@@ -24,7 +24,7 @@ This project ensures that:
 
 ## Standards We Follow
 
-We align with four frameworks:
+We work toward four frameworks:
 
 | Standard | What it covers | Why it matters |
 |----------|---------------|----------------|
@@ -40,8 +40,8 @@ We aim for **WCAG 2.2 Level AAA** for cognitive accessibility and contrast. Both
 **One idea per line**
 Critical survival instructions follow Easy Read protocols. One action. One line. Easier to follow under stress.
 
-**Works offline and in print**
-All content is optimized for printing and for Progressive Web App (PWA) offline access. Use it without internet.
+**Works in print**
+Pages have print styles. Print the guides you need before an emergency.
 
 **Tactile map support**
 We include [TMAP](https://lighthouse-sf.org/tmap/)-compatible descriptions so blind users can navigate physical spaces.
@@ -60,6 +60,14 @@ Automated checks find only some barriers. People still need to test with assisti
 See [Accessibility Testing](https://github.com/mgifford/inclusive-emergency-readiness/blob/main/ACCESSIBILITY_TESTING.md) for what is checked and what is not.
 
 ## Known Limitations
+
+**Offline use does not work yet.** Do not count on this site without internet. Print or save what you need.
+
+**Wide tables scroll sideways.** On small screens, some tables scroll inside their own box. The rest of the page does not.
+
+**Keyboard zoom is limited.** On most pages, Ctrl or Command with plus stops at 26 pixel text. You can still zoom from the browser menu.
+
+**Not every barrier is known.** Our automated checks cannot find them all.
 
 Some linked third-party resources (such as legacy government PDFs) may not be fully accessible.
 

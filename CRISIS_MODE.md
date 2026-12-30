@@ -200,7 +200,7 @@ zero JavaScript, and zero images.
 
 ## Accessibility
 
-Crisis Mode maintains **WCAG 2.2 Level AA** compliance:
+Crisis Mode aims to meet **WCAG 2.2 Level AA**:
 
 ### Visual
 - ✅ High contrast (black text on white background)
