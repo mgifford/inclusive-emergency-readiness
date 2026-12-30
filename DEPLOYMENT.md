@@ -154,7 +154,7 @@ Edit `manifest.json` to customize PWA settings:
 
 ### Service Worker
 
-Edit `assets/js/service-worker.js` to customize offline behavior:
+Edit `service-worker.js` to customize offline behavior:
 - Cache strategy
 - Precached URLs
 - Offline fallback

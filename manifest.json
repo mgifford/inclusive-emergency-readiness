@@ -2,23 +2,23 @@
   "name": "Resilience Comms: The Inclusive Emergency Blueprint",
   "short_name": "Resilience Comms",
   "description": "Accessible emergency communication guide for government and municipal teams",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0066cc",
   "orientation": "any",
-  "scope": "/",
+  "scope": "./",
   "lang": "en-US",
   "dir": "ltr",
   "icons": [
     {
-      "src": "/inclusive-emergency-readiness/assets/images/icon-192.png",
+      "src": "assets/images/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/inclusive-emergency-readiness/assets/images/icon-512.png",
+      "src": "assets/images/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -33,17 +33,17 @@
   "shortcuts": [
     {
       "name": "Disability Impacts",
-      "url": "/disabilities/",
+      "url": "disabilities/",
       "description": "How emergencies affect different disabilities"
     },
     {
       "name": "Emergency Templates",
-      "url": "/templates/",
+      "url": "templates/",
       "description": "Ready-to-use emergency alert templates"
     },
     {
       "name": "Toolkits",
-      "url": "/toolkits/",
+      "url": "toolkits/",
       "description": "Tactical guides for accessible communication"
     }
   ],

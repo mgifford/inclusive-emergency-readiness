@@ -40,8 +40,8 @@ We aim for **WCAG 2.2 Level AAA** for cognitive accessibility and contrast. Both
 **One idea per line**
 Critical survival instructions follow Easy Read protocols. One action. One line. Easier to follow under stress.
 
-**Works in print**
-Pages have print styles. Print the guides you need before an emergency.
+**Works offline and in print**
+Your device saves the crisis pages, the home page and pages you read. Pages have print styles. Print the guides you need before an emergency.
 
 **Tactile map support**
 We include [TMAP](https://lighthouse-sf.org/tmap/)-compatible descriptions so blind users can navigate physical spaces.
@@ -61,11 +61,9 @@ See [Accessibility Testing](https://github.com/mgifford/inclusive-emergency-read
 
 ## Known Limitations
 
-**Offline use does not work yet.** Do not count on this site without internet. Print or save what you need.
+**Offline use has limits.** Your device saves the crisis pages and the home page after you visit any page outside Crisis Mode. It also saves pages as you read them. Other pages need internet. Saved pages may be out of date, and your browser may clear them. Print what you need.
 
 **Wide tables scroll sideways.** On small screens, some tables scroll inside their own box. The rest of the page does not.
-
-**Keyboard zoom is limited.** On most pages, Ctrl or Command with plus stops at 26 pixel text. You can still zoom from the browser menu.
 
 **Not every barrier is known.** Our automated checks cannot find them all.
 

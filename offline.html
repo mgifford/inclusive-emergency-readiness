@@ -1,3 +1,6 @@
+---
+sitemap: false
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,13 +95,29 @@
 </head>
 <body>
   <div class="offline-container">
-    <div class="icon">📡</div>
+    <div class="icon" aria-hidden="true">📡</div>
     
     <h1>You Are Offline</h1>
     
-    <p><strong>This page has been cached for offline use.</strong></p>
+    <p><strong>The page you asked for is not saved on this device.</strong></p>
     
-    <p>You are viewing a saved version of Resilience Comms. Some content may not be up to date.</p>
+    <p id="connection-status" role="status"></p>
+    
+    <a href="" class="btn">Try again</a>
+    
+    <div class="info-box">
+      <h2>Guides Saved on This Device</h2>
+      <p>These should open without internet. They may not be the latest version.</p>
+      <ul>
+        <li><a href="{{ '/crisis.html' | relative_url }}">Crisis guide</a></li>
+        <li><a href="{{ '/crisis-easy-read.html' | relative_url }}">Crisis guide, Easy Read</a></li>
+        <li><a href="{{ '/crisis-templates.html' | relative_url }}">Emergency alert templates</a></li>
+        <li><a href="{{ '/crisis-disabilities.html' | relative_url }}">Disability considerations</a></li>
+        <li><a href="{{ '/crisis-disabilities-easy-read.html' | relative_url }}">Disability considerations, Easy Read</a></li>
+        <li><a href="{{ '/' | relative_url }}">Home page</a></li>
+      </ul>
+      <p>Pages you have read before may also open.</p>
+    </div>
     
     <div class="info-box">
       <h2>What You Can Do</h2>
@@ -140,28 +159,14 @@
       </ul>
     </div>
     
-    <h2>When Connection Returns</h2>
-    <p>This page will automatically refresh when you're back online.</p>
-    <p>Bookmark this site for offline access during future emergencies.</p>
-    
-    <a href="/" class="btn">Try to Reconnect</a>
   </div>
   
   <script>
-    // Auto-refresh when back online
+    // Say when the connection may be back, but leave the page and its numbers in place.
     window.addEventListener('online', function() {
-      setTimeout(function() {
-        window.location.reload();
-      }, 1000);
+      document.getElementById('connection-status').textContent =
+        'Your connection may be back. Select "Try again" to load the page.';
     });
-    
-    // Show online status
-    if (navigator.onLine) {
-      document.body.innerHTML = '<div style="text-align:center; padding:2rem;"><h1>You are back online!</h1><p>Reloading page...</p></div>';
-      setTimeout(function() {
-        window.location.href = '/';
-      }, 2000);
-    }
   </script>
 </body>
 </html>
