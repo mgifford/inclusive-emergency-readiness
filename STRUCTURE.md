@@ -316,8 +316,8 @@ bundle update
 - ARIA landmarks
 - Semantic HTML5
 - Alt text on all images
-- High contrast mode toggle
-- Low data mode toggle
+- High contrast switch
+- Low data switch
 - Browser zoom
 - Keyboard shortcuts
 

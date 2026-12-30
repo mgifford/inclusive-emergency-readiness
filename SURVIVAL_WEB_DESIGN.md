@@ -135,69 +135,18 @@ bundle exec jekyll build
 - Increases focus indicator visibility
 - Preference saved to localStorage
 
-**CSS Implementation:**
-```scss
-// assets/css/emergency.scss
-body.high-contrast {
-  background-color: #ffffff;
-  color: #000000;
-  
-  a {
-    color: #0000ff;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-  }
-  
-  .site-header {
-    background-color: #000000;
-    color: #ffffff;
-  }
-}
-```
+The styles are under `body.high-contrast` in `assets/css/emergency.scss`.
 
 #### Low-Data Mode
-- **Strips custom fonts** - uses system fonts only
-- **Removes background images** - saves bandwidth
-- **Simplifies borders** - reduces rendering complexity
-- **Disables decorative CSS** - faster paint and layout
+- **Hides the logo** - on a first visit it is not downloaded
+- **Removes background images and shadows**
+- **Simplifies borders**
+- **Keeps dark mode** - if the device uses it
 
-**CSS Implementation:**
-```scss
-// assets/css/emergency.scss
-body.low-data {
-  font-family: sans-serif; // System font only
-  
-  * {
-    background-image: none !important;
-    font-family: inherit;
-  }
-  
-  .site-header {
-    border-bottom: 1px solid #000; // Simplified
-  }
-}
-```
+The styles are under `body.low-data` in `assets/css/emergency.scss`.
 
-#### JavaScript Controls
-Located in `assets/js/mode-toggle.js`:
-
-```javascript
-// Toggle High-Contrast Mode
-highContrastToggle.addEventListener('click', function() {
-  body.classList.toggle('high-contrast');
-  const isActive = body.classList.contains('high-contrast');
-  setPreference('high-contrast', isActive);
-  updateButtonState('high-contrast-toggle', isActive);
-});
-
-// Toggle Low-Data Mode
-lowDataToggle.addEventListener('click', function() {
-  body.classList.toggle('low-data');
-  const isActive = body.classList.contains('low-data');
-  setPreference('low-data', isActive);
-  updateButtonState('low-data-toggle', isActive);
-});
-```
+#### The Switches
+`_includes/display-settings.html` adds both switches at the top of each page, outside Crisis Mode. It also applies saved choices before the page is drawn. `assets/js/mode-toggle.js` runs the switches. To add another switch, use a button with `data-display-switch="high-contrast"` or `"low-data"`. Without JavaScript, the switches are hidden.
 
 #### Keyboard Shortcuts
 - **Ctrl/Cmd + Alt + C** - Toggle high contrast
@@ -424,8 +373,7 @@ a[href^="#"]:after {
 .site-nav,
 .site-footer,
 .no-print,
-.skip-link,
-.accessibility-controls {
+.skip-link {
   display: none !important;
 }
 ```

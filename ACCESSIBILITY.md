@@ -43,6 +43,9 @@ Critical survival instructions follow Easy Read protocols. One action. One line.
 **Works offline and in print**
 Your device saves the crisis pages, the home page and pages you read. Pages have print styles. Print the guides you need before an emergency.
 
+**Display settings**
+Switches at the top of each page turn on high contrast or low data mode. Crisis Mode pages do not have them. Your choice is saved on your device.
+
 **Tactile map support**
 We include [TMAP](https://lighthouse-sf.org/tmap/)-compatible descriptions so blind users can navigate physical spaces.
 

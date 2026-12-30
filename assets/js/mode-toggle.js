@@ -5,18 +5,20 @@
 (function() {
   'use strict';
   
-  // Get saved preferences from localStorage
-  const getPreference = (key) => {
+  // Prefixed, because other projects can share this web address and its storage.
+  const PREFIX = 'resilience-comms-';
+  
+  const getPreference = (name) => {
     try {
-      return localStorage.getItem(key) === 'true';
+      return localStorage.getItem(PREFIX + name);
     } catch (e) {
-      return false;
+      return null;
     }
   };
   
-  const setPreference = (key, value) => {
+  const setPreference = (name, value) => {
     try {
-      localStorage.setItem(key, value);
+      localStorage.setItem(PREFIX + name, value);
     } catch (e) {
       // localStorage not available, preferences won't persist
     }
@@ -26,40 +28,24 @@
   document.addEventListener('DOMContentLoaded', function() {
     const body = document.body;
     
-    // Apply saved preferences
-    if (getPreference('high-contrast')) {
-      body.classList.add('high-contrast');
-      updateButtonState('high-contrast-toggle', true);
-    }
+    // Saved choices are applied in _includes/display-settings.html, before the
+    // page is drawn. Here the switches are matched to them and made to work.
+    ['high-contrast', 'low-data'].forEach(updateSwitches);
+    document.querySelectorAll('[data-display-switch]').forEach(function(button) {
+      button.hidden = false;
+      button.addEventListener('click', function() {
+        // Screen readers announce the new pressed state, so no message is needed.
+        toggleMode(button.dataset.displaySwitch);
+      });
+    });
     
-    // Shared helper: enable or disable low-data mode
-    function applyLowData(enable) {
-      if (enable) {
-        body.classList.add('low-data');
-        updateButtonState('low-data-toggle', true);
-      } else {
-        body.classList.remove('low-data');
-        updateButtonState('low-data-toggle', false);
-      }
-    }
-    
-    // Auto-enable low-data mode when browser/OS signals reduced-data preference.
-    // Users can still override this manually via the toggle button.
+    // Follow the browser's reduced-data setting until the person makes a choice.
     const prefersReducedData = window.matchMedia && window.matchMedia('(prefers-reduced-data: reduce)');
-    if (prefersReducedData && prefersReducedData.matches) {
-      applyLowData(true);
-    } else if (getPreference('low-data')) {
-      applyLowData(true);
-    }
-    
-    // Keep in sync if the preference changes while the page is open
     if (prefersReducedData && prefersReducedData.addEventListener) {
       prefersReducedData.addEventListener('change', function(e) {
-        if (e.matches) {
-          applyLowData(true);
-        } else if (!getPreference('low-data')) {
-          applyLowData(false);
-        }
+        if (getPreference('low-data') !== null) return;
+        body.classList.toggle('low-data', e.matches);
+        updateSwitches('low-data');
       });
     }
     
@@ -68,51 +54,6 @@
       localStorage.removeItem('text-size');
     } catch (e) {
       // Storage is not available, so there is nothing to clear.
-    }
-    
-    // High Contrast Toggle
-    const highContrastToggle = document.getElementById('high-contrast-toggle');
-    if (highContrastToggle) {
-      highContrastToggle.addEventListener('click', function() {
-        body.classList.toggle('high-contrast');
-        const isActive = body.classList.contains('high-contrast');
-        setPreference('high-contrast', isActive);
-        updateButtonState('high-contrast-toggle', isActive);
-        announceChange(isActive ? 'High contrast mode enabled' : 'High contrast mode disabled');
-      });
-    }
-    
-    // Low Data Toggle
-    const lowDataToggle = document.getElementById('low-data-toggle');
-    if (lowDataToggle) {
-      lowDataToggle.addEventListener('click', function() {
-        body.classList.toggle('low-data');
-        const isActive = body.classList.contains('low-data');
-        setPreference('low-data', isActive);
-        updateButtonState('low-data-toggle', isActive);
-        announceChange(isActive ? 'Low data mode enabled' : 'Low data mode disabled');
-      });
-    }
-    
-    // Page-specific toggles (on disability pages)
-    const toggleHighContrast = document.getElementById('toggle-high-contrast');
-    if (toggleHighContrast) {
-      toggleHighContrast.addEventListener('click', function(e) {
-        e.preventDefault();
-        if (highContrastToggle) {
-          highContrastToggle.click();
-        }
-      });
-    }
-    
-    const toggleLowData = document.getElementById('toggle-low-data');
-    if (toggleLowData) {
-      toggleLowData.addEventListener('click', function(e) {
-        e.preventDefault();
-        if (lowDataToggle) {
-          lowDataToggle.click();
-        }
-      });
     }
     
     // -------------------------------------------------------------------------
@@ -194,50 +135,34 @@
     });
   });
   
-  // Update button visual state
-  function updateButtonState(buttonId, isActive) {
-    const button = document.getElementById(buttonId);
-    if (button) {
-      if (isActive) {
-        button.classList.add('active');
-        button.setAttribute('aria-pressed', 'true');
-      } else {
-        button.classList.remove('active');
-        button.setAttribute('aria-pressed', 'false');
-      }
-    }
+  // Show the current state on every switch for this mode
+  function updateSwitches(mode) {
+    const isActive = document.body.classList.contains(mode);
+    document.querySelectorAll('[data-display-switch="' + mode + '"]').forEach(function(button) {
+      button.setAttribute('aria-pressed', String(isActive));
+      button.querySelector('[data-switch-state]').textContent = isActive ? 'on' : 'off';
+    });
   }
   
-  // Announce changes to screen readers
-  function announceChange(message) {
-    const announcement = document.createElement('div');
-    announcement.setAttribute('role', 'status');
-    announcement.setAttribute('aria-live', 'polite');
-    announcement.className = 'sr-only';
-    announcement.textContent = message;
-    document.body.appendChild(announcement);
-    
-    // Remove after announcement
-    setTimeout(() => {
-      document.body.removeChild(announcement);
-    }, 1000);
+  function toggleMode(mode) {
+    const isActive = document.body.classList.toggle(mode);
+    // "full-data" overrides the browser's reduced-data setting in the stylesheet.
+    if (mode === 'low-data') document.body.classList.toggle('full-data', !isActive);
+    setPreference(mode, isActive);
+    updateSwitches(mode);
+    return isActive;
   }
   
-  // Keyboard shortcuts
+  // Keyboard shortcuts: Ctrl/Cmd + Alt + C for high contrast, L for low data.
+  // Focus may be anywhere, so the change is announced to screen readers.
   document.addEventListener('keydown', function(e) {
-    // Ctrl/Cmd + Alt + C = Toggle high contrast
-    if ((e.ctrlKey || e.metaKey) && e.altKey && e.key === 'c') {
-      e.preventDefault();
-      const toggle = document.getElementById('high-contrast-toggle');
-      if (toggle) toggle.click();
-    }
-    
-    // Ctrl/Cmd + Alt + L = Toggle low data mode
-    if ((e.ctrlKey || e.metaKey) && e.altKey && e.key === 'l') {
-      e.preventDefault();
-      const toggle = document.getElementById('low-data-toggle');
-      if (toggle) toggle.click();
-    }
+    if (!(e.ctrlKey || e.metaKey) || !e.altKey) return;
+    const mode = { c: 'high-contrast', l: 'low-data' }[e.key];
+    if (!mode) return;
+    e.preventDefault();
+    const isActive = toggleMode(mode);
+    const status = document.getElementById('display-status');
+    if (status) status.textContent = (mode === 'low-data' ? 'Low data mode ' : 'High contrast mode ') + (isActive ? 'on' : 'off');
   });
 
   // Let keyboard users scroll tables and code samples that are too wide for the

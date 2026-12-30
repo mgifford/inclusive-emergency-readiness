@@ -60,7 +60,7 @@ You send emergency messages. You must reach everyone.
 > - [Content Design Guide]({{ '/CONTENT_DESIGN.html' | relative_url }}) — how we write
 
 <div class="alert alert-warning">
-  <strong>LOW BANDWIDTH?</strong> This site automatically adapts when your browser or OS signals a data-saving preference. You can also enable <strong>Low Data Mode</strong> manually using the toggle in the header.
+  <strong>LOW BANDWIDTH?</strong> This site automatically adapts when your browser or OS signals a data-saving preference. You can also enable <strong>Low Data Mode</strong> with the switch at the top of each page.
 </div>
 
 ## Where to Start

@@ -89,6 +89,11 @@ $z-modal: 1000;
   box-sizing: border-box;
 }
 
+// Keep "hidden" working on elements that set their own display.
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: $font-size-base;
   scroll-behavior: smooth;
@@ -536,53 +541,41 @@ a {
   }
 }
 
-// Accessibility Controls
-.accessibility-controls {
+// Display settings (_includes/display-settings.html). Sits above the sticky
+// header and scrolls away with the page, so it does not cover content.
+.display-settings {
   display: flex;
-  gap: 0.5rem;
   flex-wrap: wrap;
-  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: $color-secondary;
+}
+
+.display-switch {
+  min-height: 44px;
+  padding: 0.25rem 1rem;
+  border: 2px solid $color-background;
+  border-radius: 4px;
+  background-color: transparent;
+  color: $color-background;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
   
-  @media screen and (max-width: 820px) {
-    flex: 1 1 100%;
-    order: 4;
-    margin-top: 0.5rem;
+  &[aria-pressed="true"] {
+    background-color: $color-background;
+    color: $color-secondary;
   }
   
-  button {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.85rem;
-    font-family: var(--font-family);
-    transition: all 0.2s ease;
-    min-height: 36px;
-    
-    &:hover {
-      background-color: rgba(255, 255, 255, 0.3);
-      border-color: rgba(255, 255, 255, 0.6);
-    }
-    
-    &:focus {
-      outline: 3px solid white;
-      outline-offset: 2px;
-    }
-    
-    &.active,
-    &[aria-pressed="true"] {
-      background-color: white;
-      color: var(--brand-color);
-      border-color: white;
-    }
-    
-    @media screen and (max-width: 375px) {
-      padding: 0.4rem 0.75rem;
-      font-size: 0.8rem;
-    }
+  &:hover {
+    text-decoration: underline;
+  }
+  
+  &:focus-visible {
+    outline: 3px solid $color-background;
+    outline-offset: 2px;
   }
 }
 
@@ -908,9 +901,14 @@ blockquote {
 // High Contrast Mode
 // ============================================================================
 
+// Black on white, with black panels where the design uses dark backgrounds.
 body.high-contrast {
   background-color: $color-hc-background;
   color: $color-hc-text;
+  
+  * {
+    box-shadow: none !important;
+  }
   
   a {
     color: $color-hc-primary;
@@ -918,15 +916,75 @@ body.high-contrast {
     text-decoration-thickness: 2px;
   }
   
-  .site-header {
-    background-color: $color-hc-text;
+  h1, h2, h3, h4, h5, h6,
+  .page-summary,
+  .last-updated,
+  blockquote {
+    color: $color-hc-text;
+  }
+  
+  .site-footer,
+  .alert,
+  .quick-start-grid > *,
+  blockquote,
+  code,
+  pre,
+  table tr {
+    background-color: $color-hc-background;
+  }
+  
+  .alert,
+  .quick-start-grid > *,
+  blockquote,
+  pre,
+  th,
+  td {
+    border-color: $color-hc-text;
+  }
+  
+  .display-settings,
+  .site-header,
+  .site-nav .nav-dropdown-menu,
+  .btn,
+  .badge,
+  .skip-link,
+  .experimental-notice,
+  .community-banner,
+  .social-share .social-share-list a.social-share-btn,
+  th {
+    background: $color-hc-text;
     color: $color-hc-background;
   }
   
-  .btn {
-    background-color: $color-hc-text;
+  .site-title a,
+  .site-nav a,
+  .site-nav .nav-dropdown-toggle,
+  .experimental-notice :is(p, a),
+  .community-banner :is(h4, p, .contribute-text a) {
     color: $color-hc-background;
-    border-color: $color-hc-text;
+  }
+  
+  .btn,
+  .social-share .social-share-list a.social-share-btn {
+    border: 2px solid $color-hc-background;
+  }
+  
+  .display-switch[aria-pressed="true"] {
+    color: $color-hc-text;
+  }
+  
+  .site-nav [aria-current] {
+    border: 2px solid $color-hc-background;
+  }
+  
+  .btn:focus-visible {
+    outline-color: $color-hc-text;
+  }
+  
+  @media screen and (max-width: 820px) {
+    .site-nav .nav-menu {
+      background: $color-hc-text;
+    }
   }
 }
 
@@ -962,13 +1020,15 @@ body.high-contrast {
     white-space: normal;
   }
   
-  // Simplify borders
+  // The text title is taller than the logo, so let the header scroll away
+  // instead of covering the page. Simplify borders.
   .site-header {
-    border-bottom: 1px solid $color-text;
+    position: relative;
+    border-bottom: 1px solid currentColor;
   }
   
   h2 {
-    border-bottom: 1px solid $color-text;
+    border-bottom: 1px solid currentColor;
   }
   
   // Remove decorative community banner gradient
@@ -991,7 +1051,8 @@ body.low-data {
 // ============================================================================
 
 @media (prefers-reduced-data: reduce) {
-  body {
+  // "full-data" is set when the person turns the low data switch off.
+  body:not(.full-data) {
     @include low-data-styles;
   }
 }
@@ -1040,10 +1101,6 @@ body.low-data {
   
   .site-branding {
     margin-bottom: 0;
-  }
-  
-  .accessibility-controls {
-    margin-top: 0;
   }
   
   .cta-buttons {
@@ -1127,8 +1184,7 @@ body.low-data {
 
 @media print {
   // Hide non-essential elements for print
-  .no-print,
-  .accessibility-controls {
+  .no-print {
     display: none !important;
   }
 }
@@ -1151,7 +1207,8 @@ body.low-data {
 // ============================================================================
 
 @media (prefers-color-scheme: dark) {
-  body:not(.high-contrast):not(.low-data) {
+  // The repeated ":not" keeps these rules stronger than the component styles.
+  body:not(.high-contrast):not(.high-contrast) {
     background-color: #1a1a1a;
     color: #e5e5e5;
     
@@ -1182,6 +1239,16 @@ body.low-data {
     .site-nav a,
     .site-nav .nav-dropdown-toggle {
       color: #ffffff;
+    }
+    
+    .btn,
+    .community-banner .contribute-text a {
+      color: #ffffff;
+    }
+    
+    .page-summary,
+    .last-updated {
+      color: #e5e5e5;
     }
     
     // Community banner github link maintains proper contrast
