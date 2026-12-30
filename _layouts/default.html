@@ -79,8 +79,9 @@
   <!-- Main Content -->
   <main id="main-content" role="main" aria-label="Main content">
     <div class="container">
+      {%- comment -%} Wide tables scroll in their own box, so the page itself does not scroll sideways (WCAG 1.4.10). {%- endcomment -%}
       {%- comment -%} Checklists are for reading and printing: show a box, not a form field with no label. {%- endcomment -%}
-      {{ content | replace: '<input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />', '<span aria-hidden="true">☐ </span>' }}
+      {{ content | replace: '<input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />', '<span aria-hidden="true">☐ </span>' | replace: '<table', '<div class="table-scroll"><table' | replace: '</table>', '</table></div>' }}
     </div>
   </main>
   

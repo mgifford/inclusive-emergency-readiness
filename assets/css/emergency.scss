@@ -100,6 +100,7 @@ body {
   line-height: $line-height-base;
   color: var(--text-color);
   background-color: var(--bg-color);
+  overflow-wrap: break-word; // Long web addresses wrap instead of widening the page
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -676,6 +677,7 @@ code {
   padding: 2px 6px;
   border-radius: 3px;
   font-size: 0.9em;
+  overflow-wrap: anywhere; // Long code wraps in text and tables; "pre" blocks scroll
 }
 
 pre {
@@ -688,12 +690,33 @@ pre {
   code {
     background-color: transparent;
     padding: 0;
+    overflow-wrap: normal;
   }
 }
 
 // ============================================================================
 // Tables
 // ============================================================================
+
+// Added around each table by _layouts/default.html. mode-toggle.js makes it
+// focusable and names it when the table is too wide to fit.
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: $spacing-md;
+
+  > table {
+    margin-bottom: 0;
+  }
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media print {
+    overflow: visible;
+  }
+}
 
 table {
   width: 100%;

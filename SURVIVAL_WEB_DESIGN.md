@@ -47,7 +47,7 @@ This document explains the technical design decisions behind **Resilience Comms*
 ```
 
 **Accessibility Preservation:**
-- WCAG 2.2 Level AA compliant
+- Aims to meet WCAG 2.2 Level AA
 - Semantic HTML5 structure
 - High contrast (black text on white background)
 - Screen reader compatible
@@ -539,13 +539,13 @@ $font-family-primary: -apple-system, BlinkMacSystemFont,
 - Optimal rendering on every platform
 - Respects user's font preferences
 - Better battery performance
-- WCAG-compliant by default
+- Readable, familiar letter shapes
 
 ---
 
 ## Accessibility Integration
 
-### WCAG 2.2 Level AA Compliance
+### WCAG 2.2 Level AA Goals
 - **Contrast ratios:** 4.5:1 minimum (text), 3:1 (large text)
 - **Keyboard navigation:** Full site accessible via Tab/Enter
 - **Screen reader support:** Semantic HTML, ARIA labels

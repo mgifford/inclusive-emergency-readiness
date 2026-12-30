@@ -23,7 +23,7 @@ Information is a form of infrastructure. To ensure our readiness guide is truly 
 - **The 14KB Rule:** Entire pages fit within a single TCP slow-start packet
 - **Dependencies:** Zero external resources (no CSS files, no JS, no images, no fonts)
 - **Networks:** Works on 2G, satellite, congested mesh networks
-- **Accessibility:** WCAG 2.2 Level AA compliant
+- **Accessibility:** Aims to meet WCAG 2.2 Level AA
 
 **Access Crisis Mode:** [/crisis.html]({{ '/crisis.html' | relative_url }})
 

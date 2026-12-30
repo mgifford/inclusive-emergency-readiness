@@ -25,7 +25,7 @@ You can change it without affecting the original.
 
 ### What You Get
 
-✅ **Fully accessible** - WCAG 2.2 compliant
+✅ **Built for access** - Aims to meet WCAG 2.2 Level AA
 ✅ **Mobile-friendly** - Works on all devices
 ✅ **Low bandwidth** - Loads on weak signals
 ✅ **Offline-capable** - Works without internet
