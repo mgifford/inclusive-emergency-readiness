@@ -1,5 +1,5 @@
 // Mode Toggle Script
-// Handles high contrast, low data, and text size adjustments
+// Handles high contrast and low data modes, navigation, and wide tables
 // Progressive enhancement - works without this script
 
 (function() {
@@ -63,9 +63,11 @@
       });
     }
     
-    const savedTextSize = localStorage.getItem('text-size');
-    if (savedTextSize) {
-      document.documentElement.style.fontSize = savedTextSize;
+    // The site used to replace browser zoom with its own text size. Clear any saved size.
+    try {
+      localStorage.removeItem('text-size');
+    } catch (e) {
+      // Storage is not available, so there is nothing to clear.
     }
     
     // High Contrast Toggle
@@ -89,22 +91,6 @@
         setPreference('low-data', isActive);
         updateButtonState('low-data-toggle', isActive);
         announceChange(isActive ? 'Low data mode enabled' : 'Low data mode disabled');
-      });
-    }
-    
-    // Text Size Controls
-    const textSizeIncrease = document.getElementById('text-size-increase');
-    const textSizeDecrease = document.getElementById('text-size-decrease');
-    
-    if (textSizeIncrease) {
-      textSizeIncrease.addEventListener('click', function() {
-        adjustTextSize(1);
-      });
-    }
-    
-    if (textSizeDecrease) {
-      textSizeDecrease.addEventListener('click', function() {
-        adjustTextSize(-1);
       });
     }
     
@@ -222,20 +208,6 @@
     }
   }
   
-  // Adjust text size
-  function adjustTextSize(direction) {
-    const html = document.documentElement;
-    const currentSize = parseFloat(window.getComputedStyle(html).fontSize);
-    const newSize = currentSize + (direction * 2);
-    
-    // Limit text size between 14px and 26px
-    if (newSize >= 14 && newSize <= 26) {
-      html.style.fontSize = newSize + 'px';
-      setPreference('text-size', newSize + 'px');
-      announceChange('Text size adjusted to ' + newSize + ' pixels');
-    }
-  }
-  
   // Announce changes to screen readers
   function announceChange(message) {
     const announcement = document.createElement('div');
@@ -265,18 +237,6 @@
       e.preventDefault();
       const toggle = document.getElementById('low-data-toggle');
       if (toggle) toggle.click();
-    }
-    
-    // Ctrl/Cmd + Plus = Increase text size
-    if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '=')) {
-      e.preventDefault();
-      adjustTextSize(1);
-    }
-    
-    // Ctrl/Cmd + Minus = Decrease text size
-    if ((e.ctrlKey || e.metaKey) && e.key === '-') {
-      e.preventDefault();
-      adjustTextSize(-1);
     }
   });
 

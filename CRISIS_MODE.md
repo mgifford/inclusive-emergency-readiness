@@ -337,7 +337,7 @@ For maximum resilience, consider:
 Crisis Mode works with:
 - Browser "Save Page As" (saves everything needed)
 - Print to PDF (maintains structure)
-- PWA offline cache (if main site visited first)
+- Saved copies on the device (after a visit to any page outside Crisis Mode)
 
 ## Maintenance
 

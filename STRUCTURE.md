@@ -37,8 +37,7 @@ inclusive-emergency-readiness/
 │   │   ├── emergency.scss     # Main survival UX styles
 │   │   └── print.scss         # Print-optimized styles
 │   └── js/                    # JavaScript (minimal)
-│       ├── mode-toggle.js     # Accessibility mode switching
-│       └── service-worker.js  # PWA offline functionality
+│       └── mode-toggle.js     # Accessibility mode switching
 ├── disabilities/              # Section: Disability spectrum
 │   └── index.md              # Disability overview page
 ├── framework/                 # Section: Framework documentation
@@ -58,7 +57,8 @@ inclusive-emergency-readiness/
 ├── SUSTAINABILITY.md          # Sustainability and resilience statement
 ├── index.md                   # Home page
 ├── manifest.json              # PWA manifest
-└── offline.html               # Offline fallback page
+├── offline.html               # Offline fallback page
+└── service-worker.js          # Offline copies of pages
 ```
 
 ## File Types
@@ -126,8 +126,8 @@ All content is written in Markdown (.md) with YAML front matter.
 
 ### JavaScript Files (Progressive Enhancement)
 
-- **assets/js/mode-toggle.js**: High contrast, low data, text size controls
-- **assets/js/service-worker.js**: PWA offline capability
+- **assets/js/mode-toggle.js**: High contrast, low data, navigation, wide tables
+- **service-worker.js**: PWA offline capability
 
 ### Workflow Files
 
@@ -318,7 +318,7 @@ bundle update
 - Alt text on all images
 - High contrast mode toggle
 - Low data mode toggle
-- Text size controls
+- Browser zoom
 - Keyboard shortcuts
 
 ### Testing

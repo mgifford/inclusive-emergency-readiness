@@ -202,8 +202,7 @@ lowDataToggle.addEventListener('click', function() {
 #### Keyboard Shortcuts
 - **Ctrl/Cmd + Alt + C** - Toggle high contrast
 - **Ctrl/Cmd + Alt + L** - Toggle low data mode
-- **Ctrl/Cmd + Plus** - Increase text size
-- **Ctrl/Cmd + Minus** - Decrease text size
+- **Ctrl/Cmd + Plus or Minus** - Browser zoom, which the site does not change
 
 **Why It Matters:**
 - Extends battery life on mobile devices during power outages
@@ -227,7 +226,7 @@ Located at `/manifest.json`:
   "name": "Resilience Comms: The Inclusive Emergency Blueprint",
   "short_name": "Resilience Comms",
   "description": "Accessible emergency communication guide",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0066cc",
@@ -235,13 +234,13 @@ Located at `/manifest.json`:
   "offline_enabled": true,
   "icons": [
     {
-      "src": "/assets/images/icon-192.png",
+      "src": "assets/images/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/assets/images/icon-512.png",
+      "src": "assets/images/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -250,12 +249,12 @@ Located at `/manifest.json`:
   "shortcuts": [
     {
       "name": "Disability Impacts",
-      "url": "/disabilities/",
+      "url": "disabilities/",
       "description": "How emergencies affect different disabilities"
     },
     {
       "name": "Emergency Templates",
-      "url": "/templates/",
+      "url": "templates/",
       "description": "Ready-to-use emergency alert templates"
     }
   ]
@@ -269,60 +268,24 @@ Located at `/manifest.json`:
 - **Maskable Icons:** Adapts to different device icon shapes
 
 #### Service Worker
-Located at `/assets/js/service-worker.js`:
+Located at [`service-worker.js`](./service-worker.js) in the site root. It must stay there: a service worker only covers pages in its own folder and below.
 
 **Caching Strategy:**
-```javascript
-const CACHE_NAME = 'resilience-comms-v1';
-const PRECACHE_URLS = [
-  '/',
-  '/offline.html',
-  '/assets/css/emergency.css',
-  '/assets/css/print.css',
-  '/manifest.json'
-];
+- **First visit:** saves the home page, the crisis pages, the offline page, the CSS and the main script
+- **While reading:** saves each page as it is opened
+- **With a connection:** loads the latest version of the page
+- **No connection, or slower than 4 seconds:** uses the saved copy
+- **Nothing saved:** shows the offline page
 
-// Install event - cache essential files immediately
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE_URLS))
-  );
-});
-
-// Fetch event - serve from cache, fallback to network
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(cachedResponse => {
-        if (cachedResponse) return cachedResponse;
-        return fetch(event.request)
-          .then(response => {
-            const responseToCache = response.clone();
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put(event.request, responseToCache));
-            return response;
-          })
-          .catch(() => caches.match('/offline.html'));
-      })
-  );
-});
-```
-
-**Service Worker Registration:**
-```javascript
-// In _layouts/default.html
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/assets/js/service-worker.js');
-}
-```
+`_layouts/default.html` registers it. Crisis pages have no JavaScript, so they cannot start it, but they are saved once a person visits any other page. It is skipped when the browser asks for reduced data.
 
 #### Offline Fallback Page
 Located at `/offline.html`:
 - Cached immediately on first visit
 - Displays emergency contact numbers (work without internet)
 - Provides offline survival information
-- Auto-refreshes when connection returns
+- Links to the saved crisis pages
+- Says when the connection may be back, and keeps the emergency numbers on screen
 
 **Why It Matters:**
 - Site remains functional during network outages

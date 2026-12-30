@@ -99,7 +99,7 @@ Transparency about AI use is important to this project. This section records how
 | Tool | Provider | How It Was Used |
 | :--- | :--- | :--- |
 | **GitHub Copilot** | Microsoft / OpenAI | Used throughout development to draft and refine Markdown content, write Jekyll templates, generate CSS, create GitHub Actions workflows, and review pull requests via Copilot coding agents. |
-| **Claude Code** | Anthropic | Replaced the accessibility test workflow and scripts with a shared check, and fixed share button contrast, unlabelled checklist boxes and broken links. Made wide tables scroll in their own box on small screens, and corrected the accessibility statement. |
+| **Claude Code** | Anthropic | Replaced the accessibility test workflow and scripts with a shared check, and fixed share button contrast, unlabelled checklist boxes and broken links. Made wide tables scroll in their own box on small screens, corrected the accessibility statement, and repaired offline use and browser zoom. |
 
 ### AI Used at Runtime
 

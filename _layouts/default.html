@@ -97,7 +97,7 @@
       var skipSW = window.matchMedia && window.matchMedia('(prefers-reduced-data: reduce)').matches;
       if (!skipSW) {
         window.addEventListener('load', function() {
-          navigator.serviceWorker.register('{{ '/assets/js/service-worker.js' | relative_url }}')
+          navigator.serviceWorker.register('{{ '/service-worker.js' | relative_url }}')
             .then(function(registration) {
               console.log('Service Worker registered:', registration);
             })
