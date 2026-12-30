@@ -17,9 +17,15 @@ on:
       - '**.md'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   readability-check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # post the report on the pull request
 
     steps:
       - name: Checkout repository
