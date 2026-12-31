@@ -1,14 +1,14 @@
 ---
 layout: default
 title: "Accessibility Statement"
-summary: "This project aims to meet WCAG 2.2 Level AA. It does not claim to meet it yet. Report any accessibility barrier and we respond within 24 hours."
+summary: "This project aims to meet WCAG 2.2 Level AA. It does not claim to meet it yet. Report any accessibility barrier. We are volunteers and try to respond within 2 weeks."
 reading_level: "Grade 6"
 last_updated: 2026-12-30
 ---
 
 # Accessibility Statement
 
-> **Summary:** This project aims to meet WCAG 2.2 Level AA. We do not claim to meet it yet. See [Known Limitations](#known-limitations). If you find an accessibility barrier, [open an issue](https://github.com/mgifford/inclusive-emergency-readiness/issues) with the label `accessibility-barrier`. We respond within 24 hours.
+> **Summary:** This project aims to meet WCAG 2.2 Level AA. We do not claim to meet it yet. See [Known Limitations](#known-limitations). If you find an accessibility barrier, [open an issue](https://github.com/mgifford/inclusive-emergency-readiness/issues) with the label `accessibility-barrier`. We are volunteers and try to respond within 2 weeks.
 
 ## What This Means for You
 
@@ -86,7 +86,9 @@ Found something that could prevent someone from getting emergency information?
 
 1. [Open a GitHub issue](https://github.com/mgifford/inclusive-emergency-readiness/issues) with the label `accessibility-barrier`
 2. Describe the barrier and the emergency context — for example: "cannot read the evacuation map with a screen reader"
-3. We triage these issues within 24 hours
+3. We are volunteers. We try to respond within 2 weeks, but it may take longer
+
+This is not an emergency service. If you are in danger, contact your local emergency services.
 
 Your report helps keep this guide life-saving for everyone.
 
