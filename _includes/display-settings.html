@@ -1,0 +1,21 @@
+<!-- Display settings. Hidden without JavaScript, because the switches need it. -->
+<div class="display-settings no-print" role="group" aria-label="Display settings" hidden>
+  <button type="button" class="display-switch" data-display-switch="high-contrast" aria-pressed="false">High contrast<span aria-hidden="true">: <span data-switch-state>off</span></span></button>
+  <button type="button" class="display-switch" data-display-switch="low-data" aria-pressed="false">Low data<span aria-hidden="true">: <span data-switch-state>off</span></span></button>
+</div>
+<div id="display-status" class="sr-only" role="status"></div>
+<script>
+  // Apply saved choices before the page is drawn, so it does not flash and, in
+  // low data mode, the logo is not downloaded. mode-toggle.js runs the switches.
+  (function() {
+    var saved = function(name) {
+      try { return localStorage.getItem('resilience-comms-' + name); } catch (e) { return null; }
+    };
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-data: reduce)').matches;
+    var lowData = saved('low-data');
+    if (saved('high-contrast') === 'true') document.body.classList.add('high-contrast');
+    if (lowData === 'true' || (lowData === null && reduced)) document.body.classList.add('low-data');
+    if (lowData === 'false') document.body.classList.add('full-data');
+    document.querySelector('.display-settings').hidden = false;
+  })();
+</script>

@@ -15,7 +15,7 @@ separate set of pages. The site uses the CSS `prefers-reduced-data` media query 
 JavaScript check to automatically strip non-essential elements when the user's browser or OS
 signals a preference for reduced data usage.
 
-Users can also enable **Low Data Mode** manually using the accessibility toggle in the site header.
+Users can also enable **Low Data Mode** with the switch at the top of each page.
 
 ## Design Philosophy: "Degrade Gracefully"
 
@@ -43,7 +43,7 @@ infrastructure is stressed.
 > **Browser support note:** `prefers-reduced-data` is an experimental media feature with
 > limited browser adoption (primarily available in some mobile browsers behind a flag as of
 > 2025). The CSS rules are forward-looking — they will activate automatically as browsers adopt
-> the feature. In the meantime, **manual Low Data Mode** (via the header toggle) is the
+> the feature. In the meantime, **manual Low Data Mode** (the switch at the top of each page) is the
 > primary mechanism for users who need reduced-data rendering.
 
 When the user's browser reports the `prefers-reduced-data: reduce` preference, the stylesheet
@@ -56,10 +56,10 @@ automatically:
 
 ### JavaScript: auto-detect and respect preference
 
-`assets/js/mode-toggle.js` checks `window.matchMedia('(prefers-reduced-data: reduce)')` on
-page load and, if matched, adds the `low-data` class to `<body>`. This class is also applied
-when a user manually enables Low Data Mode via the header toggle. It disables background images,
-decorative borders, and custom fonts.
+`_includes/display-settings.html` checks `window.matchMedia('(prefers-reduced-data: reduce)')`
+before the page is drawn and, if matched, adds the `low-data` class to `<body>`. The class is also
+added when a person turns on the **Low data** switch. It hides the logo, so a first visit downloads
+about 140 KB less before compression, and removes background images and shadows.
 
 The Service Worker (for offline use) is skipped when `prefers-reduced-data` is active, saving
 an extra network round-trip.
@@ -73,8 +73,8 @@ immediate feedback on page weight without needing external tools.
 
 ### Manual Override
 
-Users can still toggle Low Data Mode manually via the header accessibility controls regardless
-of their OS/browser setting.
+People can turn Low Data Mode on or off with the switch at the top of each page. Their choice is
+saved and overrides the browser setting.
 
 ## The Problem
 

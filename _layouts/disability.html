@@ -36,11 +36,11 @@ layout: default
   <footer class="page-footer">
     <div class="page-navigation">
       {% if page.previous %}
-      <a href="{{ page.previous.url }}" class="btn">← Previous: {{ page.previous.title }}</a>
+      <a href="{{ page.previous.url | relative_url }}" class="btn">← Previous: {{ page.previous.title }}</a>
       {% endif %}
       
       {% if page.next %}
-      <a href="{{ page.next.url }}" class="btn">Next: {{ page.next.title }} →</a>
+      <a href="{{ page.next.url | relative_url }}" class="btn">Next: {{ page.next.title }} →</a>
       {% endif %}
     </div>
     
@@ -48,8 +48,8 @@ layout: default
       <h2>Quick Actions</h2>
       <ul>
         <li><a href="#" onclick="window.print(); return false;">🖨️ Print this page</a></li>
-        <li><a href="#" id="toggle-high-contrast">🎨 Toggle high contrast</a></li>
-        <li><a href="#" id="toggle-low-data">📊 Toggle low data mode</a></li>
+        <li><button type="button" class="btn" data-display-switch="high-contrast" aria-pressed="false" hidden>High contrast<span aria-hidden="true">: <span data-switch-state>off</span></span></button></li>
+        <li><button type="button" class="btn" data-display-switch="low-data" aria-pressed="false" hidden>Low data<span aria-hidden="true">: <span data-switch-state>off</span></span></button></li>
       </ul>
     </div>
   </footer>
